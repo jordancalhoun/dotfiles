@@ -80,3 +80,4 @@ done
 
 printf '%s' "$out"
 [ -n "$limits" ] && printf '\n%s' "$limits"
+exit 0

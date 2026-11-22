@@ -57,9 +57,7 @@ cask "thebrowsercompany-dia"
 # Collaborative team software
 cask "figma"
 # Finder replacement and FTP, SFTP, WebDAV and Amazon s3 client
-# License currently expired :(  Enable again  if needing new features
-# Currenlty stuck at 4.5.1
-# cask "forklift"
+cask "forklift"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
 # Knowledge base that works on top of a local folder of plain text Markdown files
