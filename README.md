@@ -36,6 +36,26 @@ generated `local/10-1password-ssh-agent.fish` file is ignored by Git.
 
 `.tmux.conf` contains general configuration changes.  Any custom files that are machine specific, such as work files that shouldn't be checked into `git` can be stored in the `~/.config/tmux/local/` directory.
 
+# Rex configuration
+
+The `rex` Stow package installs `~/.config/rex/init.lua`, which mirrors the tmux
+keybinds:
+
+- `Ctrl-b` is the prefix; `prefix+Ctrl-b` sends a literal `Ctrl-b`.
+- `prefix+r` reloads the configuration.
+- `prefix+h/j/k/l` (or arrows) focuses adjacent panes.
+- `prefix+%` splits right and `prefix+"` splits down.
+- tmux defaults: `c` new tab, `n`/`p` next/previous, `1`-`9` go to tab, `,`
+  rename, `&` close tab, `z` zoom, `x` close pane, `o` next pane, `[` copy mode,
+  `s` switch session, `$` rename session.
+- `Ctrl-h/j/k/l` without the prefix moves between panes, except when vim or fzf
+  is in the foreground, where the key passes through. Neovim handles it there:
+  it moves between splits and calls `rex focus` at the edge to reach the next
+  Rex pane (vim-tmux-navigator stays in use when Neovim runs inside tmux).
+
+Check and apply changes with `rex config check` and `rex config reload`.
+Shortcuts set in the Rex app's settings override this file.
+
 # Herdr configuration
 
 The `herdr` Stow package installs `~/.config/herdr/config.toml`. It carries over
@@ -56,7 +76,7 @@ herdr config check
 herdr server reload-config
 ```
 
-Neovim's direct `Ctrl-h/j/k/l` integration remains configured only for tmux.
+Neovim's direct `Ctrl-h/j/k/l` integration is configured only for tmux and Rex.
 Inside Herdr, use `prefix+h/j/k/l` to move between panes.
 
 The setup script installs
