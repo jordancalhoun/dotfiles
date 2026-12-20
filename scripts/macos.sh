@@ -2,8 +2,8 @@
 
 install_herdr_spreader() {
   if ! command -v herdr >/dev/null 2>&1; then
-    err "herdr is unavailable after brew bundle; cannot install Spreader."
-    return 1
+    warn "herdr is not installed; skipping the Herdr Spreader plugin."
+    return 0
   fi
   log "Installing/updating Herdr Spreader plugin"
   herdr plugin install yuk1ty/herdr-spreader --yes
