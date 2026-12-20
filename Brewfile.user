@@ -1,5 +1,4 @@
 tap "codecarton/tap"
-tap "nikitabobko/tap"
 # Code searching, linting, rewriting
 brew "ast-grep"
 # User-friendly command-line shell for UNIX-like operating systems
@@ -46,8 +45,6 @@ brew "codecarton/tap/swiftpkg", trusted: true
 cask "1password-cli"
 # Password manager and SSH agent
 cask "1password"
-# AeroSpace is an i3-like tiling window manager for macOS
-cask "nikitabobko/tap/aerospace", trusted: true
 # OpenAI's official ChatGPT desktop app
 cask "chatgpt"
 # OpenAI's coding agent that runs in your terminal

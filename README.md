@@ -111,6 +111,21 @@ the script and not the whole directory.
 Edits to the script in this repository take effect at the next status line
 refresh.
 
+# Spaceman
+
+The `spaceman` Stow package installs
+`~/Library/Application Support/Spaceman/config.toml`, migrated from the
+AeroSpace config. It keeps the same `alt` shortcuts and lettered workspaces,
+with Spaceman's built-in shortcuts turned off. Setup creates the Spaceman
+directory before stowing so Stow links only `config.toml`, because Spaceman
+keeps logs and state in the same directory.
+
+Spaceman's Settings window writes through the symlink, so changes made there
+show up in this repository. Shortcut and workspace changes take effect after
+restarting the agent (`spaceman ctl restart`, then reopen Spaceman). To check
+the file, run
+`/Applications/Spaceman.app/Contents/MacOS/spaceman config-check <path>`.
+
 # Fish Configuration Layout
 
 Fish uses its native `conf.d` autoloading with ignored machine-local overrides.

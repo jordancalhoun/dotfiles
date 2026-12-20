@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
 
-BASE_PACKAGES=(aerospace claude fish ghostty herdr herdr-spreader lazygit nvim rex starship tmux xcode)
+BASE_PACKAGES=(aerospace claude fish ghostty herdr herdr-spreader lazygit nvim rex spaceman starship tmux xcode)
+
+# Directories that must exist as real directories before stowing, so stow links
+# only the config file inside them instead of folding the whole directory into
+# the repo (the app keeps logs and state next to its config).
+NO_FOLD_DIRS=(
+  "$HOME/Library/Application Support/Spaceman"
+)
 
 rename_conflict_in_place() {
   local target="$1"
@@ -61,6 +68,9 @@ stow_dotfiles() {
   local pkg
 
   cd "$REPO_DIR"
+  for dir in "${NO_FOLD_DIRS[@]}"; do
+    mkdir -p "$dir"
+  done
   for pkg in "${BASE_PACKAGES[@]}"; do
     if [[ ! -d "$REPO_DIR/$pkg" ]]; then
       warn "Skipping '$pkg' (directory not found)"
